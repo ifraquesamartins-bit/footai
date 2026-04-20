@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>FootAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🦶 FootAI</h1>
+        <p>Analiza tu huella y descubre tu tipo de arco plantar</p>
+    </div>
+
+    <div class="card">
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+
+            <label class="upload-box">
+                <input type="file" name="file" id="fileInput" required>
+                <span>📤 Arrastra o sube una imagen de tu huella</span>
+            </label>
+
+            <div id="preview"></div>
+
+            <button type="submit" id="btn">
+                Analizar huella
+            </button>
+
+            <div id="loading" class="loading hidden">
+                Analizando huella...
+            </div>
+
+        </form>
+
+        {% if resultado %}
+        <div class="result">
+            <h2>Resultado</h2>
+            <div class="result-box">
+                {{ resultado }}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
